@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Govind Sain — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0f;
+    --surface:#12121a;
+    --surface2:#1a1a26;
+    --accent:#7c6ef0;
+    --accent2:#3ecfb8;
+    --text:#f0eeff;
+    --muted:#8880aa;
+    --border:#2a2a3d;
+    --card:#161625;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;border-bottom:1px solid var(--border);background:rgba(10,10,15,0.85);backdrop-filter:blur(12px)}
+  .nav-logo{font-family:'Space Mono',monospace;font-size:0.9rem;color:var(--accent);letter-spacing:0.05em}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;letter-spacing:0.05em;transition:color 0.2s}
+  .nav-links a:hover{color:var(--text)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5% 4rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-30%;right:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(124,110,240,0.12) 0%,transparent 70%);pointer-events:none}
+  .hero::after{content:'';position:absolute;bottom:-20%;left:-5%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(62,207,184,0.08) 0%,transparent 70%);pointer-events:none}
+  .hero-eyebrow{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;opacity:0;animation:fadeUp 0.6s 0.2s forwards}
+  .hero-name{font-size:clamp(3rem,8vw,6.5rem);font-weight:600;line-height:1.0;letter-spacing:-0.03em;margin-bottom:1rem;opacity:0;animation:fadeUp 0.6s 0.35s forwards}
+  .hero-name span{color:var(--accent)}
+  .hero-role{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--muted);font-weight:300;max-width:560px;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.6s 0.5s forwards}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:3rem;opacity:0;animation:fadeUp 0.6s 0.65s forwards}
+  .tag{padding:0.35rem 0.9rem;border:1px solid var(--border);border-radius:100px;font-size:0.78rem;color:var(--muted);font-family:'Space Mono',monospace;transition:all 0.2s}
+  .tag:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 0.8s forwards}
+  .btn{padding:0.75rem 1.8rem;border-radius:8px;font-size:0.88rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem}
+  .btn-primary{background:var(--accent);color:#fff;border:none}
+  .btn-primary:hover{background:#6a5cd8;transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+  /* SECTIONS */
+  section{padding:6rem 5%}
+  .section-label{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--accent);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.75rem}
+  .section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;letter-spacing:-0.02em;margin-bottom:3rem;line-height:1.15}
+
+  /* ABOUT */
+  .about{background:var(--surface)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .about-text{font-size:1.05rem;color:var(--muted);line-height:1.8}
+  .about-text p+p{margin-top:1rem}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color 0.2s}
+  .stat-card:hover{border-color:var(--accent)}
+  .stat-num{font-family:'Space Mono',monospace;font-size:2rem;color:var(--accent);font-weight:700}
+  .stat-label{font-size:0.82rem;color:var(--muted);margin-top:0.3rem}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+  .skill-group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color 0.2s}
+  .skill-group:hover{border-color:var(--accent2)}
+  .skill-group-title{font-size:0.78rem;font-family:'Space Mono',monospace;color:var(--accent2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem}
+  .skill-list{display:flex;flex-direction:column;gap:0.6rem}
+  .skill-item{display:flex;align-items:center;justify-content:space-between;font-size:0.88rem;color:var(--muted)}
+  .skill-bar{width:60px;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+  .skill-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px}
+
+  /* PROJECTS */
+  .projects{background:var(--surface)}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;cursor:pointer}
+  .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+  .project-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .project-card:hover::before{transform:scaleX(1)}
+  .project-icon{width:44px;height:44px;border-radius:10px;background:rgba(124,110,240,0.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.25rem}
+  .project-name{font-size:1.05rem;font-weight:600;margin-bottom:0.5rem}
+  .project-desc{font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.25rem}
+  .project-stack{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem}
+  .stack-tag{padding:0.25rem 0.65rem;background:rgba(124,110,240,0.12);border:1px solid rgba(124,110,240,0.25);border-radius:6px;font-size:0.72rem;font-family:'Space Mono',monospace;color:var(--accent)}
+  .project-link{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:var(--accent2);text-decoration:none;font-weight:500;transition:gap 0.2s}
+  .project-link:hover{gap:0.7rem}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .contact-text{font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:2rem}
+  .social-links{display:flex;flex-direction:column;gap:1rem}
+  .social-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text);transition:all 0.2s}
+  .social-link:hover{border-color:var(--accent);transform:translateX(4px)}
+  .social-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .social-icon.gh{background:rgba(240,238,255,0.08)}
+  .social-icon.li{background:rgba(62,207,184,0.1)}
+  .social-details{flex:1}
+  .social-name{font-size:0.88rem;font-weight:500}
+  .social-handle{font-size:0.78rem;color:var(--muted)}
+  .contact-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem}
+  .form-group{margin-bottom:1.25rem}
+  .form-group label{display:block;font-size:0.78rem;font-family:'Space Mono',monospace;color:var(--muted);letter-spacing:0.08em;margin-bottom:0.5rem;text-transform:uppercase}
+  .form-group input,.form-group textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.75rem 1rem;color:var(--text);font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+  .form-group textarea{resize:vertical;min-height:100px}
+
+  /* FOOTER */
+  footer{padding:2rem 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .footer-text{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--muted)}
+
+  /* GRID BACKGROUND */
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.3;pointer-events:none}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  @media(max-width:768px){
+    .about-grid,.contact-grid{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">gs.ai</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <p class="hero-eyebrow">// AI Engineer & ML Practitioner</p>
+  <h1 class="hero-name">Govind<br><span>Sain.</span></h1>
+  <p class="hero-role">Building intelligent systems that bridge the gap between research and real-world impact — LLMs, Computer Vision, and everything in between.</p>
+  <div class="hero-tags">
+    <span class="tag">LangChain</span>
+    <span class="tag">RAG Systems</span>
+    <span class="tag">Deep Learning</span>
+    <span class="tag">Google Gemini</span>
+    <span class="tag">FAISS</span>
+    <span class="tag">Streamlit</span>
+    <span class="tag">PyTorch</span>
+    <span class="tag">Python</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects →</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <p class="section-label">// 01 — about me</p>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Turning ideas into<br>intelligent systems.</h2>
+      <div class="about-text">
+        <p>I'm an AI Engineer passionate about building end-to-end machine learning solutions — from RAG-powered document agents to real-time emotion detection systems.</p>
+        <p>My work lives at the intersection of applied AI and software engineering. I enjoy making state-of-the-art AI research accessible and useful through clean, production-ready code.</p>
+        <p>Currently open to full-time roles in AI/ML Engineering, NLP, and applied research.</p>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">AI Projects shipped</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">LLMs</div>
+        <div class="stat-label">Primary specialization</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">CV</div>
+        <div class="stat-label">Computer Vision expertise</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Open</div>
+        <div class="stat-label">To new opportunities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">// 02 — skills</p>
+  <h2 class="section-title">Tools & Technologies</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">AI / ML Frameworks</div>
+      <div class="skill-list">
+        <div class="skill-item"><span>LangChain</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span>PyTorch</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span>TensorFlow</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-item"><span>Hugging Face</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">LLM & RAG</div>
+      <div class="skill-list">
+        <div class="skill-item"><span>Google Gemini</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span>FAISS / Vector DBs</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span>RAG Pipelines</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span>Prompt Engineering</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Computer Vision</div>
+      <div class="skill-list">
+        <div class="skill-item"><span>OpenCV</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><span>CNN Architectures</span><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+        <div class="skill-item"><span>Emotion Detection</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span>Video Analysis</span><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Dev & Deployment</div>
+      <div class="skill-list">
+        <div class="skill-item"><span>Python</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><span>Streamlit</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span>FastAPI</span><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+        <div class="skill-item"><span>Git / GitHub</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <p class="section-label">// 03 — projects</p>
+  <h2 class="section-title">Things I've Built</h2>
+  <div class="projects-grid">
+
+    <div class="project-card" onclick="window.open('https://github.com/Goviindsain/MultiPDFAIAgent','_blank')">
+      <div class="project-icon">📄</div>
+      <div class="project-name">Multi-PDF AI Agent</div>
+      <div class="project-desc">Conversational AI agent that ingests multiple PDF documents and answers natural-language queries using a Retrieval-Augmented Generation pipeline.</div>
+      <div class="project-stack">
+        <span class="stack-tag">LangChain</span>
+        <span class="stack-tag">Google Gemini</span>
+        <span class="stack-tag">FAISS</span>
+        <span class="stack-tag">Streamlit</span>
+        <span class="stack-tag">Python</span>
+      </div>
+      <a class="project-link" href="https://github.com/Goviindsain/MultiPDFAIAgent" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Goviindsain/emotion-detection-dl','_blank')">
+      <div class="project-icon">🧠</div>
+      <div class="project-name">Emotion Detection (Deep Learning)</div>
+      <div class="project-desc">Real-time facial emotion recognition system built with deep learning, capable of classifying emotions from video frames with high accuracy.</div>
+      <div class="project-stack">
+        <span class="stack-tag">Deep Learning</span>
+        <span class="stack-tag">CNN</span>
+        <span class="stack-tag">OpenCV</span>
+        <span class="stack-tag">PyTorch</span>
+        <span class="stack-tag">Python</span>
+      </div>
+      <a class="project-link" href="https://github.com/Goviindsain/emotion-detection-dl" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card" onclick="window.open('https://github.com/Goviindsain/VideoMind','_blank')">
+      <div class="project-icon">🎬</div>
+      <div class="project-name">VideoMind</div>
+      <div class="project-desc">AI-powered video understanding system that analyzes video content, extracts meaningful insights, and enables intelligent question-answering over video data.</div>
+      <div class="project-stack">
+        <span class="stack-tag">Multimodal AI</span>
+        <span class="stack-tag">Video Analysis</span>
+        <span class="stack-tag">LLM</span>
+        <span class="stack-tag">Python</span>
+      </div>
+      <a class="project-link" href="https://github.com/Goviindsain/VideoMind" target="_blank">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">// 04 — contact</p>
+  <div class="contact-grid">
+    <div>
+      <h2 class="section-title">Let's build something together.</h2>
+      <p class="contact-text">I'm actively looking for AI/ML engineering roles. If you have an interesting problem or opportunity, I'd love to hear from you.</p>
+      <div class="social-links">
+        <a class="social-link" href="https://github.com/Goviindsain" target="_blank">
+          <div class="social-icon gh">⚡</div>
+          <div class="social-details">
+            <div class="social-name">GitHub</div>
+            <div class="social-handle">github.com/Goviindsain</div>
+          </div>
+          <span style="color:var(--muted);font-size:0.8rem">→</span>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/govind-sain05/" target="_blank">
+          <div class="social-icon li">💼</div>
+          <div class="social-details">
+            <div class="social-name">LinkedIn</div>
+            <div class="social-handle">linkedin.com/in/govind-sain05</div>
+          </div>
+          <span style="color:var(--muted);font-size:0.8rem">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about the opportunity..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-text">© 2025 Govind Sain</span>
+  <span class="footer-text">AI Engineer // Open to Work</span>
+</footer>
+
+</body>
+</html>
